@@ -1,0 +1,221 @@
+:root {
+  color-scheme: dark;
+  --bg: #090a0c;
+  --surface: #111316;
+  --surface-hover: #17191d;
+  --text: #f4f3ef;
+  --muted: #9a9da4;
+  --accent: #dfff72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  font-family: "DM Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 50% -20%, rgba(223, 255, 114, 0.09), transparent 36rem),
+    var(--bg);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.profile-shell {
+  width: min(520px, calc(100% - 40px));
+  padding: 64px 0 34px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.avatar {
+  width: 82px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(223, 255, 114, 0.5);
+  border-radius: 50%;
+  background:
+    linear-gradient(145deg, rgba(223, 255, 114, 0.12), transparent 65%),
+    #17191b;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+.avatar span {
+  font-family: "Syne", sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(42px, 11vw, 64px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.bio {
+  margin: 0 0 30px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.links {
+  display: grid;
+  gap: 12px;
+}
+
+.link-card {
+  width: 100%;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 48px 1fr 34px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  color: inherit;
+  background: rgba(17, 19, 22, 0.92);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(223, 255, 114, 0.25);
+  background: var(--surface-hover);
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #111;
+}
+
+.icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.instagram .icon svg circle:last-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+.link-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.link-copy strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.link-copy small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.arrow {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 16px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.link-card:hover .arrow {
+  color: var(--accent);
+  border-color: rgba(223, 255, 114, 0.3);
+}
+
+.share {
+  font-family: inherit;
+}
+
+footer {
+  margin-top: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #62656b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (max-width: 560px) {
+  body {
+    align-items: start;
+  }
+
+  .profile-shell {
+    width: min(100% - 32px, 520px);
+    padding-top: 42px;
+  }
+
+  .avatar {
+    width: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-card {
+    transition: none;
+  }
+}
